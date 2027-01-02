@@ -1,0 +1,105 @@
+openapi: 3.1.0
+info:
+  title: Verdis Agent Mission Control API
+  version: 1.0.0
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /healthz:
+    get:
+      summary: Health probe & SQLite WAL readiness
+      responses:
+        '200':
+          description: Service healthy
+  /metrics:
+    get:
+      summary: Prometheus-format operational metrics (Admin RBAC when VERDIS_ADMIN_TOKEN is set)
+      responses:
+        '200':
+          description: Prometheus text exposition
+  /api/missions:
+    get:
+      summary: List compiled missions and active SCIM revocations
+      responses:
+        '200':
+          description: Mission list
+    post:
+      summary: Compile requirements into deterministic spec.dag.v2 mission
+      responses:
+        '201':
+          description: Mission compiled
+        '403':
+          description: PRINCIPAL_REVOKED
+  /api/missions/{id}/seal:
+    post:
+      summary: Cryptographically seal Gate 0 with Ed25519 (vault-managed or external public key)
+      responses:
+        '200':
+          description: Gate 0 sealed
+        '409':
+          description: NONCE_REPLAYED or EXTERNAL_KEY_REQUIRED
+  /api/missions/{id}/execute:
+    post:
+      summary: Execute sealed mission DAG waves in parallel
+      responses:
+        '200':
+          description: Execution wave completed or escalated
+        '409':
+          description: PRE_SEAL_BLOCKED or MISSION_ALREADY_RUNNING
+  /api/missions/{id}/events:
+    get:
+      summary: Live O(delta) Server-Sent Events stream with afterSeq replay
+      responses:
+        '200':
+          description: text/event-stream
+  /api/missions/{id}/webhooks:
+    post:
+      summary: Register SSRF-guarded HTTP webhook subscription
+      responses:
+        '201':
+          description: Subscription registered
+        '400':
+          description: SSRF_BLOCKED
+  /api/operators/{operatorId}/workspace:
+    get:
+      summary: Isolated human operator workspace (/my-missions)
+      responses:
+        '200':
+          description: Operator flows and decision inbox
+  /api/flows/{flowId}/pause:
+    post:
+      summary: Toggle proactive $0 human pause on an assigned flow
+      responses:
+        '200':
+          description: Flow pause state updated
+        '403':
+          description: FORBIDDEN_ACTOR
+  /api/decisions/{decisionId}/sign:
+    post:
+      summary: 1-click Ed25519 approval or rejection in Human Decision Inbox
+      responses:
+        '200':
+          description: Decision signed and downstream waves resumed
+  /api/principals/keys:
+    post:
+      summary: Register external Ed25519 SPKI PEM public key
+      responses:
+        '201':
+          description: External public key registered
+  /api/scim/revoke:
+    post:
+      summary: Revoke a principal via SCIM (persisted in SQLite WAL)
+      responses:
+        '200':
+          description: Principal revoked
+  /api/proofs/verify:
+    post:
+      summary: Offline cryptographic verification of a verdis.proof.v1 bundle (pinned issuer + Gate 0 seal)
+      responses:
+        '200':
+          description: Verification verdict
+        '400':
+          description: VALIDATION_ERROR

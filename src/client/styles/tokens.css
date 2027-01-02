@@ -1,0 +1,51 @@
+:root {
+  /* 60% Atmospheric Canvas & Surfaces (Warm Mineral Paper + Porcelain) */
+  --color-canvas: #f6f5f0;
+  --color-surface: #ffffff;
+  --color-surface-recessed: #eceae2;
+  --color-surface-subtle: #f1efe8;
+  --color-surface-muted: #e3e0d6;
+
+  /* 30% Structural Anchors (Deep Graphite & Slate-Olive Ink) */
+  --color-ink-primary: #161917;
+  --color-ink-secondary: #434b46;
+  --color-ink-tertiary: #5d6660;
+  --color-border-hairline: rgba(22, 25, 23, 0.1);
+  --color-border-strong: rgba(22, 25, 23, 0.18);
+
+  /* 10% Signal Accent & WCAG AA (>= 4.5:1) Semantic States */
+  --color-accent: #0e6f52;
+  --color-accent-hover: #0a5941;
+  --color-accent-soft: #e3f4ee;
+  --color-on-accent: #ffffff;
+
+  --color-direct-fg: #0d584f;
+  --color-direct-bg: #dff2ee;
+  --color-delegated-fg: #1b4b82;
+  --color-delegated-bg: #e3eefb;
+  --color-human-fg: #85400a;
+  --color-human-bg: #fef0d5;
+
+  --color-proven-fg: #0f5a38;
+  --color-proven-bg: #dcf7e8;
+  --color-danger-fg: #a61b1b;
+  --color-danger-bg: #fde8e8;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Concentric Border-Radius Math: outer = inner + padding */
+  --radius-xs: 6px;
+  --radius-inner-sm: 8px;
+  --radius-inner-md: 12px;
+  --radius-outer-sm: 20px; /* 8px inner + 12px pad */
+  --radius-outer-md: 28px; /* 12px inner + 16px pad */
+  --radius-pill: 9999px;
+
+  /* Layered Soft Elevation Shadows */
+  --shadow-surface: 0 1px 2px rgba(22, 25, 23, 0.04), 0 8px 24px rgba(22, 25, 23, 0.05);
+  --shadow-elevated: 0 2px 4px rgba(22, 25, 23, 0.05), 0 14px 36px rgba(22, 25, 23, 0.08);
+  --shadow-pill: 0 1px 2px rgba(22, 25, 23, 0.08);
+}
